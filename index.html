@@ -1,1 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Niki Fu's personal portfolio — education, financial research, experience, and competition presentations.">
+  <title>Niki Fu | Personal Portfolio</title>
+  <style>
+    :root {
+      --navy: #142e38;
+      --teal: #246960;
+      --gold: #e9c385;
+      --paper: #f7f6f2;
+      --ink: #20343c;
+      --muted: #596971;
+      --line: #dce3df;
+      --soft: #edf3ef;
+    }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 115px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--teal); text-underline-offset: 4px; }
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid #b5781c;
+      outline-offset: 5px;
+    }
+    h1, h2, h3 { line-height: 1.2; }
+    h1, h2, h3, p { margin-top: 0; }
+    h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      letter-spacing: -.04em;
+      margin-bottom: 20px;
+    }
+    h3 { font-size: 1.16rem; margin-bottom: 12px; }
+    .container { width: min(1080px, 90%); margin: auto; }
+    .skip {
+      position: absolute;
+      top: -100px;
+      left: 12px;
+      padding: 10px;
+      background: white;
+      z-index: 20;
+    }
+    .skip:focus { top: 10px; }
+    header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 0;
+    }
+    .brand {
+      font-weight: 750;
+      font-size: 1.25rem;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    section { padding: 68px 0; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: .74rem;
+      font-weight: 750;
+      color: var(--teal);
+      margin-bottom: 15px;
+    }
+    .hero { background: var(--navy); color: white; padding: 80px 0; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      align-items: center;
+      gap: 55px;
+    }
+    .hero .eyebrow { color: var(--gold); }
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(3.5rem, 9vw, 6rem);
+      font-weight: normal;
+      letter-spacing: -.06em;
+      margin-bottom: 15px;
+    }
+    .subtitle { color: var(--gold); font-size: 1.25rem; }
+    .hero-copy { color: #d3e0e0; max-width: 600px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .button {
+      display: inline-block;
+      padding: 11px 18px;
+      border: 1px solid var(--teal);
+      border-radius: 7px;
+      background: var(--teal);
+      color: white;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 650;
+    }
+    .button:hover { filter: brightness(.93); }
+    .button.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    .button.outline { background: transparent; color: var(--teal); }
+    .hero .button.outline, .contact .button.outline {
+      color: white;
+      border-color: #839b9f;
+    }
+    .profile {
+      border: 1px solid #49636c;
+      border-radius: 18px;
+      padding: 28px;
+      background: #1c3a45;
+    }
+    .monogram {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, serif;
+      font-size: 1.8rem;
+      background: var(--gold);
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .profile small {
+      color: #b6cdd0;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      margin-bottom: 5px;
+    }
+    .profile p { margin-bottom: 20px; }
+    .profile p:last-child { margin-bottom: 0; }
+    .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .muted { color: var(--muted); }
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+      min-width: 0;
+    }
+    .card ul { padding-left: 20px; color: var(--muted); margin-bottom: 0; }
+    li + li { margin-top: 8px; }
+    .date { color: var(--muted); font-size: .88rem; }
+    .white-section { background: white; border-block: 1px solid var(--line); }
+    .intro { color: var(--muted); max-width: 720px; margin-bottom: 28px; }
+    .featured {
+      background: var(--soft);
+      border: 1px solid #bdcfc5;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 26px;
+    }
+    .featured h3 { font-size: 1.65rem; }
+    .featured p:not(.eyebrow) { color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+    .tag {
+      border: 1px solid #cadbd3;
+      border-radius: 5px;
+      padding: 4px 9px;
+      color: #36594e;
+      font-size: .76rem;
+      font-weight: 600;
+    }
+    .award {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background: #fff1d8;
+      color: #75521e;
+      font-weight: 700;
+      font-size: .75rem;
+      margin-bottom: 18px;
+    }
+    .slide-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .slide-links a {
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 7px 11px;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+    .slide-links a:hover { background: var(--soft); }
+    .experience-row {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 28px;
+      padding: 27px 0;
+      border-top: 1px solid var(--line);
+    }
+    .experience-row p { margin-bottom: 0; }
+    .experience-row:last-child { border-bottom: 1px solid var(--line); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    details { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 20px; }
+    summary { cursor: pointer; font-weight: 650; }
+    details p { margin-top: 15px; color: var(--muted); }
+    .contact { background: var(--navy); color: white; text-align: center; }
+    .contact .eyebrow { color: var(--gold); }
+    .contact p:not(.eyebrow) { color: #d3e0e0; }
+    .contact .actions { justify-content: center; }
+    footer { padding: 25px 0; color: var(--muted); font-size: .8rem; }
+    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      nav { flex-direction: column; gap: 10px; padding: 14px 0; }
+      .nav-links { justify-content: center; gap: 14px; }
+      .nav-links a { font-size: .8rem; }
+      .hero-grid, .two-columns, .skills-grid, .experience-row {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .hero { padding: 50px 0; }
+      section { padding: 45px 0; }
+      .card, .featured, .profile { padding: 24px; }
+      .experience-row { gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#top">Niki Fu.</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Connect</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">The University of Hong Kong</p>
+          <h1 id="hero-title">Niki Fu</h1>
+          <p class="subtitle">Economics. Finance. Data-driven thinking.</p>
+          <p class="hero-copy">
+            I am an Economics and Finance student at HKU with experience
+            in equity research and market research. My interests include
+            investment research, asset management, and quantitative finance.
+          </p>
+          <div class="actions">
+            <a class="button gold" href="#projects">Explore my work &rarr;</a>
+            <a class="button outline"
+               href="https://www.linkedin.com/in/niki-fu/"
+               target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+          </div>
+        </div>
+
+        <aside class="profile" aria-label="Profile highlights">
+          <div class="monogram" aria-hidden="true">NF</div>
+          <small>Education</small>
+          <p>Bachelor of Economics and Finance<br>HKU · Expected June 2027</p>
+          <small>Academic recognition</small>
+          <p>Dean’s Honours List<br>2023–24 &amp; 2024–25</p>
+          <small>Professional learning</small>
+          <p>Passed CFA Level I</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="container two-columns">
+        <div>
+          <p class="eyebrow">01 / About me</p>
+          <h2 id="about-title">A foundation in finance.<br>A curiosity for data.</h2>
+          <div class="muted">
+            <p>
+              I am pursuing a Bachelor of Economics and Finance at the
+              University of Hong Kong, double majoring in Economics and
+              Finance with a minor in Accounting.
+            </p>
+            <p>
+              Alongside my studies, I have gained experience at Huafu
+              Securities and the Hong Kong Monetary Authority. My academic
+              and competition work reflects my interests in financial
+              markets, investment analysis, and quantitative research.
+            </p>
+            <p>
+              This website brings together my research, competition
+              presentations, experience, and technical skills.
+            </p>
+          </div>
+        </div>
+
+        <article class="card">
+          <p class="eyebrow">Education</p>
+          <h3>The University of Hong Kong</h3>
+          <p class="date">September 2022 – June 2027 (expected)</p>
+          <p><strong>Bachelor of Economics and Finance</strong></p>
+          <ul>
+            <li>Double major in Economics and Finance</li>
+            <li>Minor in Accounting</li>
+            <li>Dean’s Honours List, 2023–24 and 2024–25</li>
+            <li>Beta Gamma Sigma lifetime member</li>
+            <li>Passed CFA Level I</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="white-section" aria-labelledby="projects-title">
+      <div class="container">
+        <p class="eyebrow">02 / Selected work</p>
+        <h2 id="projects-title">Research &amp; competitions</h2>
+        <p class="intro">
+          Explore my academic research and presentations developed
+          with my competition teams.
+        </p>
+
+        <article class="featured">
+          <p class="eyebrow">Featured research project</p>
+          <h3>Corporate Innovation &amp; Stock Returns</h3>
+          <p>
+            An R-based empirical research project examining corporate patent
+            intensity and subsequent stock returns, using Compustat and
+            CRSP data accessed through WRDS.
+          </p>
+          <p>
+            Read the published report for the analysis and results,
+            or explore the GitHub repository for code and documentation.
+          </p>
+          <div class="tags">
+            <span class="tag">R</span>
+            <span class="tag">Empirical finance</span>
+            <span class="tag">Corporate innovation</span>
+            <span class="tag">WRDS · Compustat · CRSP</span>
+          </div>
+          <div class="actions">
+            <a class="button"
+               href="https://nikianafu.github.io/Corporate-innovation-stock-returns/"
+               target="_blank" rel="noopener noreferrer">View live report &nearr;</a>
+            <a class="button outline"
+               href="https://github.com/nikianafu/Corporate-innovation-stock-returns"
+               target="_blank" rel="noopener noreferrer">View GitHub repository &nearr;</a>
+          </div>
+        </article>
+
+        <div class="two-columns">
+          <article class="card">
+            <span class="award">Hong Kong Champion · 2025</span>
+            <h3>JPMorganChase Asset &amp; Wealth Management Challenge</h3>
+            <p class="muted">
+              Team: Jimmy Diamond Holdings. Explore our case presentations
+              from the first, second, and final rounds.
+            </p>
+            <div class="slide-links">
+              <a href="https://drive.google.com/file/d/1at2xcjcBMSpqyltPAD8SDI1u3wtDr_7J/view"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-label="View JPMorganChase challenge Round 1 presentation">Round 1 &nearr;</a>
+              <a href="https://drive.google.com/file/d/198nBAAB6aI2WgYlwJJIT9168fqdtIuir/view"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-label="View JPMorganChase challenge Round 2 presentation">Round 2 &nearr;</a>
+              <a href="https://drive.google.com/file/d/1B-MCKrq0reVW1uI2PacpVV6F_LrlbJAv/view"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-label="View JPMorganChase challenge final round presentation">Final round &nearr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="award">Hong Kong Finalist · 2026</span>
+            <h3>IMC Trading × Roostoo Quant Trading Hackathon</h3>
+            <p class="muted">
+              Singapore vs Hong Kong Quant Trading Hackathon.
+              Team 47 — The Eminence. Explore our Crypto Quant Pitch Deck.
+            </p>
+            <div class="slide-links">
+              <a href="https://drive.google.com/file/d/1KMU77wJ3OH6G7VtqOHN-nbXugxh4Oykk/view"
+                 target="_blank" rel="noopener noreferrer">View pitch deck &nearr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <p class="eyebrow">03 / Experience &amp; involvement</p>
+        <h2 id="experience-title">Learning through practice.</h2>
+
+        <article class="experience-row">
+          <div>
+            <h3>Huafu Securities Co., Ltd.</h3>
+          </div>
+          <div>
+            <h3>Equity Research Summer Intern</h3>
+            <p class="muted">Power &amp; Utilities Team</p>
+          </div>
+        </article>
+
+        <article class="experience-row">
+          <div>
+            <h3>Hong Kong Monetary Authority</h3>
+            <p class="date">July 2025 – January 2026</p>
+          </div>
+          <div>
+            <h3>Market Research Placement Analyst</h3>
+          </div>
+        </article>
+
+        <article class="experience-row">
+          <div>
+            <h3>ICORD Capital</h3>
+            <p class="date">2026 intake</p>
+          </div>
+          <div>
+            <h3>Credit Analyst</h3>
+            <p class="muted">Extracurricular activity</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="white-section" aria-labelledby="skills-title">
+      <div class="container">
+        <p class="eyebrow">04 / Technical skills</p>
+        <h2 id="skills-title">Tools for financial analysis.</h2>
+        <p class="intro">
+          Programming, financial data platforms, and visualization tools.
+        </p>
+
+        <div class="skills-grid">
+          <article class="card">
+            <h3>Programming</h3>
+            <ul>
+              <li>Python: NumPy, pandas, statsmodels, Matplotlib, Seaborn</li>
+              <li>R</li>
+              <li>SQL</li>
+              <li>Stata</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Databases &amp; platforms</h3>
+            <ul>
+              <li>Compustat, CRSP, WRDS</li>
+              <li>Bloomberg Terminal</li>
+              <li>S&amp;P Capital IQ</li>
+              <li>TradingView</li>
+              <li>FactSet, Wind</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Data visualization</h3>
+            <ul>
+              <li>Tableau</li>
+              <li>Microsoft Power BI</li>
+              <li>Microsoft Excel — Advanced</li>
+              <li>Power Query</li>
+            </ul>
+          </article>
+        </div>
+
+        <details>
+          <summary>Relevant coursework</summary>
+          <p>
+            Financial Programming (Python); Accounting Data Analytics (R);
+            ESG Investing; Intermediate Macroeconomics; Intermediate Financial
+            Accounting; Real Estate Finance; Derivatives.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="eyebrow">05 / Connect</p>
+        <h2 id="contact-title">Let’s connect.</h2>
+        <p>Find me on LinkedIn or explore my research and code on GitHub.</p>
+        <div class="actions">
+          <a class="button gold"
+             href="https://www.linkedin.com/in/niki-fu/"
+             target="_blank" rel="noopener noreferrer">Connect on LinkedIn &nearr;</a>
+          <a class="button outline"
+             href="https://github.com/nikianafu"
+             target="_blank" rel="noopener noreferrer">Explore GitHub &nearr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <p>&copy; Niki Fu · Personal portfolio</p>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+</body>
+</html>
