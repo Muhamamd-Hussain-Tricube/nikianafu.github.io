@@ -4,21 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Niki Fu's personal portfolio — education, financial research, experience, and competition presentations.">
+  <meta name="theme-color" content="#fce8ed">
   <title>Niki Fu | Personal Portfolio</title>
+
   <style>
     :root {
-      --navy: #142e38;
-      --teal: #246960;
-      --gold: #e9c385;
-      --paper: #f7f6f2;
-      --ink: #20343c;
-      --muted: #596971;
-      --line: #dce3df;
-      --soft: #edf3ef;
+      --paper: #fffdf8;
+      --pink: #fce8ed;
+      --pink-light: #fff5f7;
+      --yellow: #fff3c7;
+      --yellow-light: #fffaf0;
+      --ink: #392d36;
+      --muted: #6b5b65;
+      --accent: #8b405c;
+      --accent-dark: #703149;
+      --line: #ead9df;
+      --white: #ffffff;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 115px; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 115px;
+    }
+
     body {
       margin: 0;
       background: var(--paper);
@@ -26,13 +36,21 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       line-height: 1.7;
     }
-    a { color: var(--teal); text-underline-offset: 4px; }
-    a:focus-visible, summary:focus-visible {
-      outline: 3px solid #b5781c;
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
       outline-offset: 5px;
     }
+
     h1, h2, h3 { line-height: 1.2; }
     h1, h2, h3, p { margin-top: 0; }
+
     h2 {
       font-family: Georgia, serif;
       font-weight: normal;
@@ -40,17 +58,28 @@
       letter-spacing: -.04em;
       margin-bottom: 20px;
     }
-    h3 { font-size: 1.16rem; margin-bottom: 12px; }
-    .container { width: min(1080px, 90%); margin: auto; }
+
+    h3 {
+      font-size: 1.16rem;
+      margin-bottom: 12px;
+    }
+
+    .container {
+      width: min(1080px, 90%);
+      margin: auto;
+    }
+
     .skip {
       position: absolute;
       top: -100px;
       left: 12px;
       padding: 10px;
-      background: white;
+      background: var(--white);
       z-index: 20;
     }
+
     .skip:focus { top: 10px; }
+
     header {
       background: var(--paper);
       border-bottom: 1px solid var(--line);
@@ -58,6 +87,7 @@
       top: 0;
       z-index: 10;
     }
+
     nav {
       display: flex;
       justify-content: space-between;
@@ -65,6 +95,7 @@
       gap: 20px;
       padding: 20px 0;
     }
+
     .brand {
       font-weight: 750;
       font-size: 1.25rem;
@@ -72,31 +103,48 @@
       text-decoration: none;
       white-space: nowrap;
     }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
     .nav-links a {
       font-size: .88rem;
       font-weight: 600;
       color: var(--muted);
       text-decoration: none;
     }
-    .nav-links a:hover { color: var(--teal); }
+
+    .nav-links a:hover { color: var(--accent); }
+
     section { padding: 68px 0; }
+
     .eyebrow {
       text-transform: uppercase;
       letter-spacing: .15em;
       font-size: .74rem;
       font-weight: 750;
-      color: var(--teal);
+      color: var(--accent);
       margin-bottom: 15px;
     }
-    .hero { background: var(--navy); color: white; padding: 80px 0; }
+
+    .hero {
+      background: linear-gradient(120deg, var(--pink) 0%, var(--pink-light) 60%, var(--yellow) 100%);
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.6fr 1fr;
+      grid-template-columns: 1.5fr 1fr;
       align-items: center;
       gap: 55px;
     }
-    .hero .eyebrow { color: var(--gold); }
+
+    .hero-grid > * { min-width: 0; }
+
     h1 {
       font-family: Georgia, serif;
       font-size: clamp(3.5rem, 9vw, 6rem);
@@ -104,106 +152,191 @@
       letter-spacing: -.06em;
       margin-bottom: 15px;
     }
-    .subtitle { color: var(--gold); font-size: 1.25rem; }
-    .hero-copy { color: #d3e0e0; max-width: 600px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+    .subtitle {
+      color: var(--accent);
+      font-size: 1.25rem;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
     .button {
       display: inline-block;
       padding: 11px 18px;
-      border: 1px solid var(--teal);
-      border-radius: 7px;
-      background: var(--teal);
-      color: white;
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--white);
       text-decoration: none;
       font-size: .88rem;
       font-weight: 650;
+      text-align: center;
+      transition: background-color .2s ease, border-color .2s ease;
     }
-    .button:hover { filter: brightness(.93); }
-    .button.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
-    .button.outline { background: transparent; color: var(--teal); }
-    .hero .button.outline, .contact .button.outline {
-      color: white;
-      border-color: #839b9f;
+
+    .button:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
     }
+
+    .button.gold {
+      background: var(--yellow);
+      border-color: #d8bd67;
+      color: var(--ink);
+    }
+
+    .button.gold:hover { background: #ffeaa2; }
+
+    .button.outline {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .button.outline:hover { background: var(--pink); }
+
     .profile {
-      border: 1px solid #49636c;
-      border-radius: 18px;
-      padding: 28px;
-      background: #1c3a45;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      background: var(--white);
+      box-shadow: 0 12px 35px rgba(102, 52, 74, .06);
     }
-    .monogram {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-family: Georgia, serif;
-      font-size: 1.8rem;
-      background: var(--gold);
-      color: var(--navy);
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 14px;
       margin-bottom: 24px;
+      background: var(--pink-light);
+      border: 1px solid var(--line);
     }
+
     .profile small {
-      color: #b6cdd0;
+      color: var(--accent);
       display: block;
       text-transform: uppercase;
       letter-spacing: .09em;
+      font-weight: 700;
       margin-bottom: 5px;
     }
+
     .profile p { margin-bottom: 20px; }
     .profile p:last-child { margin-bottom: 0; }
-    .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .two-columns > * { min-width: 0; }
     .muted { color: var(--muted); }
+
     .card {
-      background: white;
+      background: var(--white);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 28px;
       min-width: 0;
     }
-    .card ul { padding-left: 20px; color: var(--muted); margin-bottom: 0; }
+
+    .education-card { background: var(--yellow-light); }
+
+    .card ul {
+      padding-left: 20px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
     li + li { margin-top: 8px; }
-    .date { color: var(--muted); font-size: .88rem; }
-    .white-section { background: white; border-block: 1px solid var(--line); }
-    .intro { color: var(--muted); max-width: 720px; margin-bottom: 28px; }
+
+    .date {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .white-section {
+      background: var(--white);
+      border-block: 1px solid var(--line);
+    }
+
+    .intro {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
     .featured {
-      background: var(--soft);
-      border: 1px solid #bdcfc5;
+      background: var(--pink-light);
+      border: 1px solid #e7c4d0;
       border-radius: 16px;
       padding: 32px;
       margin-bottom: 26px;
     }
+
     .featured h3 { font-size: 1.65rem; }
     .featured p:not(.eyebrow) { color: var(--muted); }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
     .tag {
-      border: 1px solid #cadbd3;
-      border-radius: 5px;
+      background: var(--white);
+      border: 1px solid #e7c4d0;
+      border-radius: 6px;
       padding: 4px 9px;
-      color: #36594e;
+      color: var(--accent);
       font-size: .76rem;
       font-weight: 600;
     }
+
     .award {
       display: inline-block;
       padding: 5px 10px;
       border-radius: 5px;
-      background: #fff1d8;
-      color: #75521e;
+      background: var(--yellow);
+      color: #72551b;
       font-weight: 700;
       font-size: .75rem;
       margin-bottom: 18px;
     }
-    .slide-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+    .slide-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
     .slide-links a {
       text-decoration: none;
       border: 1px solid var(--line);
-      border-radius: 5px;
+      border-radius: 6px;
       padding: 7px 11px;
       font-size: .85rem;
       font-weight: 600;
     }
-    .slide-links a:hover { background: var(--soft); }
+
+    .slide-links a:hover { background: var(--pink-light); }
+
     .experience-row {
       display: grid;
       grid-template-columns: 1fr 1.5fr;
@@ -211,35 +344,110 @@
       padding: 27px 0;
       border-top: 1px solid var(--line);
     }
+
+    .experience-row > * { min-width: 0; }
     .experience-row p { margin-bottom: 0; }
     .experience-row:last-child { border-bottom: 1px solid var(--line); }
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    details { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 20px; }
-    summary { cursor: pointer; font-weight: 650; }
-    details p { margin-top: 15px; color: var(--muted); }
-    .contact { background: var(--navy); color: white; text-align: center; }
-    .contact .eyebrow { color: var(--gold); }
-    .contact p:not(.eyebrow) { color: #d3e0e0; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .skills-grid .card:nth-child(2) { background: var(--yellow-light); }
+    .skills-grid .card:nth-child(3) { background: var(--pink-light); }
+
+    .coursework {
+      margin-top: 28px;
+      background: var(--yellow-light);
+      border: 1px solid #e9ddb6;
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .coursework ul {
+      padding-left: 22px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .coursework strong { color: var(--ink); }
+
+    .contact {
+      background: linear-gradient(120deg, var(--yellow-light), var(--pink));
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact p:not(.eyebrow) { color: var(--muted); }
     .contact .actions { justify-content: center; }
-    footer { padding: 25px 0; color: var(--muted); font-size: .8rem; }
-    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    footer {
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     footer p { margin: 0; }
 
     @media (max-width: 760px) {
-      nav { flex-direction: column; gap: 10px; padding: 14px 0; }
-      .nav-links { justify-content: center; gap: 14px; }
+      nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 14px;
+      }
+
       .nav-links a { font-size: .8rem; }
-      .hero-grid, .two-columns, .skills-grid, .experience-row {
+
+      .hero-grid,
+      .two-columns,
+      .skills-grid,
+      .experience-row {
         grid-template-columns: 1fr;
         gap: 22px;
       }
+
       .hero { padding: 50px 0; }
       section { padding: 45px 0; }
-      .card, .featured, .profile { padding: 24px; }
+
+      .card,
+      .featured,
+      .profile,
+      .coursework {
+        padding: 24px;
+      }
+
+      .profile {
+        width: 100%;
+        max-width: 400px;
+        justify-self: center;
+      }
+
       .experience-row { gap: 9px; }
     }
+
+    @media (max-width: 380px) {
+      .nav-links { gap: 10px; }
+      .actions { flex-direction: column; }
+      .actions .button { width: 100%; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .button { transition: none; }
     }
   </style>
 </head>
@@ -280,8 +488,17 @@
           </div>
         </div>
 
-        <aside class="profile" aria-label="Profile highlights">
-          <div class="monogram" aria-hidden="true">NF</div>
+        <aside class="profile" aria-label="Portrait and profile highlights">
+          <!-- Upload this photo into the same folder as index.html. -->
+          <img
+            class="profile-photo"
+            src="./FU_Chi_Ki_Photo.jpg"
+            alt="Portrait of Niki Fu"
+            width="1093"
+            height="1457"
+            fetchpriority="high"
+          >
+
           <small>Education</small>
           <p>Bachelor of Economics and Finance<br>HKU · Expected June 2027</p>
           <small>Academic recognition</small>
@@ -316,7 +533,7 @@
           </div>
         </div>
 
-        <article class="card">
+        <article class="card education-card">
           <p class="eyebrow">Education</p>
           <h3>The University of Hong Kong</h3>
           <p class="date">September 2022 – June 2027 (expected)</p>
@@ -353,12 +570,14 @@
             Read the published report for the analysis and results,
             or explore the GitHub repository for code and documentation.
           </p>
+
           <div class="tags">
             <span class="tag">R</span>
             <span class="tag">Empirical finance</span>
             <span class="tag">Corporate innovation</span>
             <span class="tag">WRDS · Compustat · CRSP</span>
           </div>
+
           <div class="actions">
             <a class="button"
                href="https://nikianafu.github.io/Corporate-innovation-stock-returns/"
@@ -414,6 +633,7 @@
         <article class="experience-row">
           <div>
             <h3>Huafu Securities Co., Ltd.</h3>
+            <p class="date">Aug 2026 – Oct 2026</p>
           </div>
           <div>
             <h3>Equity Research Summer Intern</h3>
@@ -485,14 +705,19 @@
           </article>
         </div>
 
-        <details>
-          <summary>Relevant coursework</summary>
-          <p>
-            Financial Programming (Python); Accounting Data Analytics (R);
-            ESG Investing; Intermediate Macroeconomics; Intermediate Financial
-            Accounting; Real Estate Finance; Derivatives.
-          </p>
-        </details>
+        <article class="coursework" aria-labelledby="coursework-title">
+          <h3 id="coursework-title">Relevant Courses</h3>
+          <ul>
+            <li><strong>FINA2390:</strong> Financial Programming and Databases (Python language)</li>
+            <li><strong>ACCT3112:</strong> Accounting Data Management and Analytics (R language)</li>
+            <li><strong>FINA3385:</strong> ESG Investing and Sustainable Banking</li>
+            <li><strong>ECON2220:</strong> Intermediate Macroeconomics</li>
+            <li><strong>ACCT2102:</strong> Intermediate Financial Accounting I</li>
+            <li><strong>FINA2382:</strong> Real Estate Finance</li>
+            <li><strong>FINA2322:</strong> Derivatives</li>
+            <li><strong>FINA2320:</strong> Investments and Portfolio Analysis</li>
+          </ul>
+        </article>
       </div>
     </section>
 
